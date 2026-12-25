@@ -1,5 +1,9 @@
 # ShortsForge
 
+[![ShortsForge intro: a line of an episode prompt opens into the finished shot](docs/intro-preview.gif)](docs/shortsforge-intro.mp4)
+
+[Watch the 27-second intro with sound](docs/shortsforge-intro.mp4)
+
 ShortsForge is a Claude Code template for a faceless YouTube Shorts channel. The channel makes dark, cinematic countdown-facts Shorts (5 to 1) about creatures, the human body, space and similar mysteries.
 
 You fill in one short episode prompt. Claude Code then works as director, editor and sound designer. It checks the script, makes the voiceover, fits the music to the cuts, builds the motion graphics, adds captions and sound effects, and renders a 1080x1920 MP4 with a cover frame.
