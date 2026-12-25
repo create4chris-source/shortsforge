@@ -1,8 +1,8 @@
 # ShortsForge
 
-[![ShortsForge intro: a line of an episode prompt opens into the finished shot](docs/intro-preview.gif)](docs/shortsforge-intro.mp4)
+[![ShortsForge intro: a line of an episode prompt opens into the finished shot](docs/intro-preview.gif)](docs/shortsforge-intro.mp4?raw=true)
 
-[Watch the 27-second intro with sound](docs/shortsforge-intro.mp4)
+[Download the 27-second intro with sound (8 MB)](docs/shortsforge-intro.mp4?raw=true)
 
 ShortsForge is a Claude Code template for a faceless YouTube Shorts channel. The channel makes dark, cinematic countdown-facts Shorts (5 to 1) about creatures, the human body, space and similar mysteries.
 
