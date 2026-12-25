@@ -25,7 +25,8 @@ Start your first reply with `Skills Active: ...` listing the skills you loaded.
 
 ## 1. Format (fixed)
 
-- 1080x1920, 9:16, 30 fps, 40-50 seconds.
+- 1080x1920, 9:16, 30 fps, 44-48 seconds. Script: 100-115 spoken words (130 words ran to 53-54 s).
+- The countdown from 5 to 1 is fixed. The story inside it is not: every episode uses one story shape from `SUSPENSE.md`, and that shape rests for the next four episodes.
 - Structure: 3 s hook -> #5 -> #4 -> #3 -> #2 -> #1 (longest, ~12 s) -> loop seam.
 - Seamless loop: the last spoken words flow straight into the first hook line. Cut hard on the last word, no fade-out, no outro, no "subscribe".
 - **No progress bar, no timeline line, no bar of any kind at the top or bottom.**
@@ -43,10 +44,10 @@ Start your first reply with `Skills Active: ...` listing the skills you loaded.
   Project folder: `~/video-studio/projects/short-XX-<slug>/` with `assets/images`, `assets/audio`, `assets/sfx`, `out`.
 
 ### Phase 1: Plan, then STOP
-Output exactly these, then stop and wait:
+Read `SUSPENSE.md` and `CHANNEL_SAFETY.md` first. Then output exactly these, stop and wait:
 1. **Fact check table**: each of the 5 facts, the exact number used in the script, one reputable source (museum, university, NASA, NOAA, peer-reviewed, national geographic body), and a confidence tag (Solid / Commonly cited / Disputed). If a fact is Disputed, propose a safer wording. Never present myths or legends as fact; say "legend says" when needed.
-2. **Music pick**: run `music-tempo-fit` over my laptop (`Music`, `Downloads`, `~/video-studio/assets/music`). Report file name, full path, original BPM, the tempo/pitch change you will apply, the section you will use, and why it fits the mood. Instrumental first; songs with vocals only if the vocals sit under -20 dB under the narration.
-3. **Storyboard**: one line per scene with time, image, living-VFX recipe, foley sound, and caption punch words.
+2. **Music pick**: run `music-tempo-fit` over my laptop (`Music`, `Downloads`, `~/video-studio/assets/music`). Report file name, full path, original BPM, the tempo/pitch change you will apply, the section you will use, and why it fits the mood. Also say where the song comes from and what licence covers YouTube use. Slowing or pitching a song does not clear its copyright. Instrumental first; songs with vocals only if the vocals sit under -20 dB under the narration.
+3. **Storyboard**: one line per scene with time, image, living-VFX recipe, foley sound, and caption punch words. Mark the frame that holds the planted clue and the moment of each tension tool.
 4. **11 Nano Banana image prompts**, numbered `Image 1` to `Image 11`, each in its own code block (formula in section 7).
 5. End with: "Generate the 11 images, save them as `01` to `11` (any of .png/.jpg/.webp) in `%USERPROFILE%\Downloads\short-XX\`, then tell me 'images ready'. Or drag them into this chat in order."
 
@@ -61,12 +62,13 @@ Voice -> music fit -> word timestamps -> motion build -> captions -> SFX -> mix 
 - `ffprobe`: 1080x1920, 30 fps, audio present, duration in range.
 - Pull frames at 0:01, 0:05, the middle of each countdown item, and the last second. Look at them. Check: no clipped captions, no text in unsafe zones, no static frame, no bracket tags on screen, HUD readable.
 - Audio: integrated loudness -14 LUFS (+-1), true peak <= -1.0 dBTP, no clipping, voice clearly above music everywhere.
+- Suspense test: the planted clue is visible or audible in the first 3 s on a phone-size frame, and each tension tool lands where the storyboard puts it.
 - Loop test: play the last 2 s into the first 2 s; the sentence must read naturally.
 - Report the results as a short table. If anything fails, fix and re-check, don't just report it.
 
 ### Phase 5: Package
 - Thumbnail/cover frame with `youtube-thumbnail`.
-- Title, description, hashtags and pinned comment (provided in the episode prompt; improve only if a fact changed in Phase 1).
+- Title, description, hashtags and pinned comment (provided in the episode prompt; improve only if a fact changed in Phase 1). Add the source links, the line "Images are AI reconstructions", and the AI use setting from `CHANNEL_SAFETY.md`.
 - Final file in `~/video-studio/exports/short_XX_<slug>.mp4`, then open the exports folder in File Explorer.
 
 ---
@@ -75,8 +77,8 @@ Voice -> music fit -> word timestamps -> motion build -> captions -> SFX -> mix 
 
 - Profile: **`Narrator - Nicole`**, engine `chatterbox_turbo`. Female, emotional, suspenseful, close-mic and human. (Use another saved profile only if the episode prompt names it.)
 - Emotion comes from the writing and from generating **one beat per call**, not from style tags. Never use `[dramatic]`, `[fear]` or similar style tags.
-- Sound tags (`[gasp]`, `[sigh]`, breaths): **at most 2 per Short**, only at the key moment the episode prompt marks. If a tag is read aloud as a word in the test, remove it and regenerate that beat.
-- Generate each beat separately (hook, #5, #4, #3, #2, #1 split in two if needed). Join with silence: 300 ms between sentences, 450 ms before each new number, 600-700 ms before the #1 reveal line. Keep natural breaths; only trim silence gaps longer than 0.8 s.
+- Sound tags (`[gasp]`, `[sigh]`, breaths): **at most 2 per Short**, only at the key moment the episode prompt marks. Use `[gasp]` in one episode out of three at most, and not always before number one. If a tag is read aloud as a word in the test, remove it and regenerate that beat.
+- Generate each beat separately (hook, #5, #4, #3, #2, #1 split in two if needed). Join with silence: 300 ms between sentences, 450 ms before each new number, 600-700 ms before the #1 reveal line. An episode prompt can change these pauses, because the same pause before every number becomes predictable. Keep natural breaths; only trim silence gaps longer than 0.8 s.
 - Numbers spelled as spoken in the script ("eight hundred sixty volts"). Follow any pronunciation notes in the episode prompt (respell phonetically in the TTS text only, not in captions).
 - Mastering chain on the voice stem (48 kHz): trim ends -> highpass 80 Hz -> `equalizer=f=3000:t=q:w=1.2:g=2` -> `deesser` -> `acompressor=threshold=-20dB:ratio=3:attack=5:release=120:makeup=2` -> two-pass `loudnorm` to I=-16 LUFS.
 - If one beat sounds flat or rushed, regenerate that beat (up to 3 tries) and keep the best take. Save all takes in `assets/audio/takes/`.
@@ -87,7 +89,8 @@ Voice -> music fit -> word timestamps -> motion build -> captions -> SFX -> mix 
 
 - Always via `music-tempo-fit`: fit the track to the video's pace so the countdown slams land on beats, and to the total length.
 - Mood per episode (given in the episode prompt). Dark, cinematic, tense; slowed/reverb versions are welcome for eerie episodes.
-- Duck the music 10-14 dB under the voice (sidechain), let it swell back up for 0.3-0.5 s in the gaps before each number, and sync a music hit or drop to the #1 reveal.
+- Music must be clearly audible: in pauses it sits about **2 dB above the voice's active level** (sfxmix `music_gap_db: -2`). While the voice talks, duck the music about 9 dB (sidechain) and dip it 3 dB at 2.8 kHz so the voice stays clear.
+- Sync a music hit, a drop or a sudden silence to the #1 reveal.
 - Music ends on the loop cut, not with a fade.
 
 ---
@@ -100,7 +103,7 @@ Three layers, mixed with `shorts-sound-design` and `~/video-studio/tools/sfxmix.
 2. **Scene foley** that matches what the image shows (fire crackle, boiling bubbles, electric zap, waves, wind, bone crack, rain). Search my laptop first (`Downloads`, `Music`, `~/video-studio/assets/sfx`). If a sound is missing, build it with ffmpeg synthesis (filtered noise, `aevalsrc`, tremolo, pitch envelopes) and list in the QA table which sounds were synthesized.
 3. **Ambience bed** under each scene (low drone, underwater room tone, forest night), very quiet.
 
-Foley sits at -13 to -18 dB under the voice and hits on the exact frame of the visual action. Never cover a spoken word with a loud SFX.
+Foley sits at -10 to -15 dB under the voice and hits on the exact frame of the visual action. Never cover a spoken word with a loud SFX.
 
 ---
 
@@ -157,5 +160,7 @@ Rules:
 - No static frame longer than 2 s.
 - No invented placeholder images.
 - No bracket tags or respellings in captions.
+- No story shape that one of the last four episodes used.
+- No upload without an own angle, three source links, the AI use decision and the music rights.
 - No outro, no fade-out, no "like and subscribe".
 - Do not finish without the Phase 4 QA table.
